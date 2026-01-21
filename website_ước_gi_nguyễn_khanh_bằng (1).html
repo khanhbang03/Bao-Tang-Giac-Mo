@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảo Tàng Giấc Mơ – Chế Độ Một Mình</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Playfair Display',serif; background:#0b1d26; color:#f5f5f5; transition:background 1s,color 1s; }
+    body.day{background:linear-gradient(#c9e9ff,#fff);color:#1a1a1a}
+    body.night{background:linear-gradient(#0b1d26,#132f3a)}
+    body.memory{background:linear-gradient(#2c1b33,#120f18)}
+    body.present{background:linear-gradient(#1e1e1e,#000)}
+
+    nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:1000}
+    nav button{padding:10px 18px;border-radius:30px;border:none;cursor:pointer;font-size:14px;background:rgba(255,255,255,.15);color:inherit;backdrop-filter:blur(6px)}
+
+    section{min-height:100vh;padding:120px 10%;display:none}
+    section.active{display:block}
+    h1,h2{text-align:center}
+    h1{font-family:'Great Vibes',cursive;font-size:64px}
+    h2{font-size:36px;margin-bottom:30px}
+
+    .frame{background:rgba(255,255,255,.08);border-radius:20px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:60px}
+
+    .dance{width:200px;height:300px;margin:40px auto;opacity:.6;filter:blur(1px);background:radial-gradient(circle at top,transparent 40%,#fff 41%);animation:sway 3s ease-in-out infinite}
+    @keyframes sway{0%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}100%{transform:rotate(-3deg) translateY(0)}}
+
+    .petals{pointer-events:none;position:fixed;inset:0;overflow:hidden}
+    .petal{position:absolute;width:16px;height:16px;background:rgba(255,255,255,.9);border-radius:50% 50% 50% 0;animation:fall linear infinite}
+    @keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+
+    iframe{width:100%;max-width:720px;height:405px;border-radius:16px;border:none;display:block;margin:40px auto}
+
+    .solo-hint{position:fixed;bottom:20px;right:20px;font-size:12px;opacity:.6}
+    .hidden-ui nav,.hidden-ui .solo-hint{display:none}
+
+    footer{text-align:center;padding:40px;opacity:.7}
+  </style>
+</head>
+<body class="night">
+
+<nav id="ui">
+  <button onclick="switchScene('day','dayScene')">Ngày</button>
+  <button onclick="switchScene('night','nightScene')">Đêm</button>
+  <button onclick="switchScene('memory','memoryScene')">Ký ức</button>
+  <button onclick="switchScene('present','presentScene')">Hiện tại</button>
+  <button onclick="enterSolo()">📖 Một mình</button>
+</nav>
+
+<div class="petals"></div>
+<div class="solo-hint">Nhấn ESC để thoát chế độ một mình</div>
+
+<section id="dayScene" class="active">
+  <h1>Bảo Tàng Giấc Mơ</h1>
+  <p style="text-align:center">Bạn bước vào một không gian chỉ dành cho cảm xúc.</p>
+</section>
+
+<section id="nightScene">
+  <h2>Khiêu Vũ Trong Đêm</h2>
+  <div class="dance"></div>
+  <p style="text-align:center">Nguyễn Lê Nhật Nam khiêu vũ – ánh đèn mờ, thời gian lặng đi.</p>
+  <iframe src="https://www.youtube.com/embed/_dH68IJtr3Y?enablejsapi=1"></iframe>
+</section>
+
+<section id="memoryScene">
+  <h2>Bữa Ăn Gà Mạnh Hoạch</h2>
+  <div class="gallery">
+    <div class="frame">Bữa ăn ấm cùng Trường Huy và Hoàng Hải – tiếng cười còn vương.</div>
+    <div class="frame">Mùi gà Mạnh Hoạch như kéo ký ức quay về.</div>
+    <div class="frame">Đi uống trà cùng Yuta Takaya – vị đắng dịu, câu chuyện chậm.</div>
+    <div class="frame">Uống sữa Mộc Châu cùng LowG, rồi bước ra phố… simp gái trong im lặng.</div>
+  </div>
+</section>
+
+<section id="presentScene">
+  <h2>Hoa Sữa Rơi</h2>
+  <p style="text-align:center">Đi dưới hàng cây cùng Jiangly, Yuta Takaya và Uwi Tenpen.</p>
+  <p style="text-align:center">Hoa rơi – mỗi người mang một suy nghĩ.</p>
+</section>
+
+<footer>© Bảo tàng giấc mơ của Nguyễn Khánh Bằng</footer>
+
+<script>
+  const sections=document.querySelectorAll('section');
+  function switchScene(theme,id){document.body.className=theme;sections.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+  // Solo mode (fullscreen, no UI)
+  function enterSolo(){document.body.classList.add('hidden-ui');document.documentElement.requestFullscreen?.()}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('hidden-ui');document.exitFullscreen?.()}})
+
+  // Petals intensity (simulated by music)
+  const petals=document.querySelector('.petals'); let intensity=1;
+  function createPetal(){for(let i=0;i<intensity;i++){const p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(5+Math.random()*5)+'s';petals.appendChild(p);setTimeout(()=>p.remove(),10000)}}
+  setInterval(createPetal,800); setInterval(()=>{intensity=1+Math.floor(Math.random()*4)},2000);
+</script>
+
+</body>
+</html>

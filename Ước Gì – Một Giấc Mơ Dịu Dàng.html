@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ước Gì – Một Giấc Mơ Dịu Dàng</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap');
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+
+    header p {
+      font-size: 22px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    section {
+      padding: 100px 10%;
+    }
+
+    .dream {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 60px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .dream h2 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .dream p {
+      font-size: 20px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .music {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .music iframe {
+      width: 100%;
+      max-width: 720px;
+      height: 405px;
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .petals {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50% 50% 50% 0;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 16px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petals"></div>
+
+  <header>
+    <div>
+      <h1>Ước Gì</h1>
+      <p>
+        Nguyễn Khánh Bằng ước mình hóa thành <strong>Nguyễn Lê Nhật Nam</strong>,<br>
+        trong một giấc mơ nơi âm nhạc, khiêu vũ, tình bạn và hương hoa sữa hòa làm một.
+      </p>
+    </div>
+  </header>
+
+  <section>
+    <div class="dream">
+      <h2>Giấc Mơ Dịu Dàng</h2>
+      <p>
+        Trong tiếng nhạc vang lên từ playlist quen thuộc, Bằng – nay là Nguyễn Lê Nhật Nam –
+        đứng giữa ánh đèn mờ ảo, lắng nghe từng nhịp tim hòa cùng giai điệu.
+      </p>
+      <p>
+        Cậu khiêu vũ cùng <strong>Bạch Lưu Dương</strong> và <strong>Trương Ngọc Ánh</strong>,
+        những bước chân chạm sàn nhẹ như gió, như thể thời gian cũng ngừng trôi.
+      </p>
+      <p>
+        Khi bản nhạc khép lại, tất cả cùng cười, cùng ngồi xuống ăn <strong>gà Mạnh Hoạch</strong>
+        với <strong>Trường Huy</strong> và <strong>Hoàng Hải</strong> – một bữa ăn ấm áp,
+        giản dị nhưng tròn đầy yêu thương.
+      </p>
+      <p>
+        Đêm về, <strong>Trịnh Ngọc Hưng</strong> đứng cạnh Bằng dưới hàng cây,
+        hoa sữa rơi chậm rãi trong không khí Hà Nội tưởng tượng,
+        mùi hương len lỏi vào ký ức – thứ ký ức mà ai cũng ước được giữ mãi.
+      </p>
+
+      <div class="music">
+        <h3>Âm Nhạc Của Giấc Mơ</h3>
+        <iframe src="https://www.youtube.com/embed/_dH68IJtr3Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © Một giấc mơ được viết thành website – dành cho Nguyễn Khánh Bằng
+  </footer>
+
+  <script>
+    const petalsContainer = document.querySelector('.petals');
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 5 + Math.random() * 5 + 's';
+      petal.style.opacity = Math.random();
+      petal.style.transform = `scale(${Math.random() + 0.5})`;
+      petalsContainer.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 10000);
+    }
+
+    setInterval(createPetal, 300);
+  </script>
+
+</body>
+</html>
